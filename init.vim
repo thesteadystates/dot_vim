@@ -15,6 +15,9 @@ let mapleader = ","
 " ----------------------------------------------------------------------------
 call plug#begin('~/.local/share/nvim/plugged')
 
+" Catpuccin theme
+Plug 'catppuccin/nvim', { 'as': 'catppuccin' }
+
 " Syntax highlighting based on a real parser instead of regexes. Parsers live
 " in plugged/nvim-treesitter/parser (go, javascript, typescript, tsx). Add more
 " with :TSInstall <language>.
@@ -37,7 +40,7 @@ set runtimepath+=/opt/homebrew/opt/fzf
 " ----------------------------------------------------------------------------
 " Matches Rex's Neon Arcade theme (see colors/neon-arcade.lua). The background
 " is transparent, so Neovim uses the terminal's background.
-colorscheme neon-arcade
+colorscheme catppuccin-mocha
 
 set number            " show line numbers...
 set relativenumber    " ...counting from the cursor line, which helps with 5j, 3dd
