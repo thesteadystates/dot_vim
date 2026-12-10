@@ -29,6 +29,8 @@ Plug 'neovim/nvim-lspconfig'
 
 Plug 'windwp/nvim-autopairs'
 
+Plug 'ray-x/lsp_signature.nvim'
+
 call plug#end()
 
 " Fuzzy file opening. Homebrew's fzf comes with a small Vim plugin that adds
@@ -109,6 +111,12 @@ vim.api.nvim_create_autocmd('LspAttach', {
     local client = assert(vim.lsp.get_client_by_id(ev.data.client_id))
     if client:supports_method('textDocument/completion') then
       vim.lsp.completion.enable(true, client.id, ev.buf, { autotrigger = true })
+    end
+    if client.name == 'gopls' then
+      require('lsp_signature').on_attach({
+        floating_window = true,
+        hint_enable = false,
+      }, ev.buf)
     end
   end,
 })
