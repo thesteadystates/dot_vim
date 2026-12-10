@@ -91,6 +91,12 @@ inoremap <silent><expr> <S-Tab> pumvisible() ? "\<C-p>" : "\<S-Tab>"
 " Treesitter, LSP and diagnostics (Lua)
 " ----------------------------------------------------------------------------
 lua << EOF
+-- Use Neovim's Markdown injection query: the legacy plugin's fenced-code
+-- directive expects a single node, but Neovim 0.12 passes a list of nodes.
+local markdown_injections = vim.env.VIMRUNTIME .. '/queries/markdown/injections.scm'
+vim.treesitter.query.set('markdown', 'injections',
+  table.concat(vim.fn.readfile(markdown_injections), '\n'))
+
 -- Turn on treesitter highlighting for languages that have a parser installed.
 require('nvim-treesitter.configs').setup({ highlight = { enable = true } })
 
