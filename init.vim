@@ -78,7 +78,7 @@ set wildmode=list:longest
 " of LSP-enabled files, suggestions come only from words in the current
 " buffer ('.').
 set autocomplete
-set complete=.
+set complete=.,o
 
 " menuone:  show the menu even when there's only one match
 " noselect: don't preselect a match, so typing keeps going uninterrupted
