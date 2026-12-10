@@ -27,6 +27,8 @@ Plug 'nvim-treesitter/nvim-treesitter'
 " knows how to start the TypeScript server.
 Plug 'neovim/nvim-lspconfig'
 
+Plug 'windwp/nvim-autopairs'
+
 call plug#end()
 
 " Fuzzy file opening. Homebrew's fzf comes with a small Vim plugin that adds
@@ -123,6 +125,8 @@ vim.diagnostic.config({
   underline = true,
   signs = true,
 })
+
+require('nvim-autopairs').setup({})
 
 -- Start the TypeScript/JavaScript language server (typescript-language-server,
 -- installed with Homebrew) for JS/TS files.
