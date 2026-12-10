@@ -112,7 +112,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
     if client:supports_method('textDocument/completion') then
       vim.lsp.completion.enable(true, client.id, ev.buf, { autotrigger = true })
     end
-    if client.name == 'gopls' then
+    if client.name == 'gopls' or client.name == 'roslyn_ls' then
       require('lsp_signature').on_attach({
         floating_window = true,
         hint_enable = false,
@@ -143,13 +143,19 @@ vim.lsp.enable('ts_ls')
 -- Start the Go language server (gopls)
 vim.lsp.enable('gopls')
 
+-- C# (Microsoft's Roslyn server). Finds the .sln/.slnx/.csproj automatically.
+vim.lsp.enable('roslyn_ls')
+
+-- Razor views, static HTML/CSS in wwwroot, appsettings.json / launchSettings.json
+vim.lsp.enable({ 'html', 'cssls', 'jsonls' })
+
 vim.api.nvim_create_autocmd('BufWritePre', {
-  pattern = '*.go',
+  pattern = { '*.go', '*.cs' },
   callback = function(ev)
     vim.lsp.buf.format({
       bufnr = ev.buf,
-      name = 'gopls',
       async = false,
+      filter = function(c) return c.name == 'gopls' or c.name == 'roslyn_ls' end
     })
   end
 })
@@ -169,6 +175,9 @@ augroup filetype_settings
   autocmd FileType text      setlocal textwidth=78
   " Commit messages: spell check, and wrap at 72 (the git convention).
   autocmd FileType gitcommit setlocal spell textwidth=72
+  " C# indents with 4 spaces.
+  autocmd FileType cs,razor  setlocal tabstop=4 shiftwidth=4 softtabstop=4
+  autocmd FileType cs        compiler dotnet
 augroup END
 
 
