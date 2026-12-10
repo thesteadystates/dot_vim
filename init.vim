@@ -127,6 +127,20 @@ vim.diagnostic.config({
 -- Start the TypeScript/JavaScript language server (typescript-language-server,
 -- installed with Homebrew) for JS/TS files.
 vim.lsp.enable('ts_ls')
+
+-- Start the Go language server (gopls)
+vim.lsp.enable('gopls')
+
+vim.api.nvim_create_autocmd('BufWritePre', {
+  pattern = '*.go',
+  callback = function(ev)
+    vim.lsp.buf.format({
+      bufnr = ev.buf,
+      name = 'gopls',
+      async = false,
+    })
+  end
+})
 EOF
 
 
